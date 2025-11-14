@@ -13,10 +13,7 @@ namespace FinalCloud.Controllers
             _logger = logger;
         }
 
-        public IActionResult Index()
-        {
-            return View();
-        }
+   
 
         public IActionResult Privacy()
         {
@@ -28,5 +25,19 @@ namespace FinalCloud.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+        public IActionResult Index()
+        {
+            
+            var user = HttpContext.Session.GetString("LoggedUser");
+
+            if (user == null)
+            {
+                return RedirectToAction("Login", "Login");
+            }
+
+            return View();
+        }
+
+
     }
 }
