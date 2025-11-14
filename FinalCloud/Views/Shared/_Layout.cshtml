@@ -3,18 +3,53 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - FinalCloud</title>
+    <title>@ViewData["Title"] - AndAgain</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/lib/font-awesome/css/fontawesome.css" />
+    <link rel="stylesheet" href="~/lib/Font-Awesome/css/regular.min.css" />
+    <link rel="stylesheet" href="~/lib/Font-Awesome/css/solid.min.css" />
+
+    <!-- Bootstrap + Site CSS -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/FinalCloud.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AndAgain.styles.css" asp-append-version="true" />
+
+    <style>
+        /* Background layer (smooth gradient) */
+        #bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #00bfff, #000);
+            z-index: -1; /* behind everything */
+            transition: background 1s ease;
+        }
+
+        /* Body + content */
+        body {
+            color: white;
+        }
+
+        .container, .navbar, footer {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
 </head>
 <body>
+    <!-- Background -->
+    <div id="bg"></div>
+
+    <!-- Navbar -->
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">FinalCloud</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Noir Hub</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
@@ -23,27 +58,74 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Customers" asp-action="Index">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Products" asp-action="Index">Product List</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Orders" asp-action="Index">Orders</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
+
+    <!-- Main content -->
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
+    <!-- Footer -->
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2025 - FinalCloud - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2025 - AndAgain - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Interactive Smooth Background Script with Color Cycling -->
+    <script>
+        const bg = document.getElementById("bg");
+
+        let angle = 0;
+        let autoX = 50, autoY = 50;
+        let mouseX = 50, mouseY = 50;
+        let hue = 200; // starting color (blue)
+
+        // Mouse movement influences gradient
+        document.addEventListener("mousemove", (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 100;
+            mouseY = (e.clientY / window.innerHeight) * 100;
+        });
+
+        function animate() {
+            angle += 0.005;
+            autoX = 50 + Math.sin(angle) * 10;
+            autoY = 50 + Math.cos(angle) * 10;
+
+            let x = autoX * 0.7 + mouseX * 0.3;
+            let y = autoY * 0.7 + mouseY * 0.3;
+
+            // Cycle colors smoothly (hue value between 0–360)
+            hue = (hue + 0.2) % 360;
+            let color1 = `hsl(${hue}, 100%, 50%)`;   // bright cycling color
+            let color2 = `hsl(${(hue + 180) % 360}, 100%, 10%)`; // darker opposite color
+
+            bg.style.background = `radial-gradient(circle at ${x}% ${y}%, ${color1}, ${color2})`;
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
 </body>
 </html>

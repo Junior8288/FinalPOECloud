@@ -6,6 +6,9 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinalCloud", "FinalCloud\FinalCloud.csproj", "{3B57B2D3-A7EA-4B8D-9B6E-DA4490471E4D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABC", "ABC\ABC.csproj", "{9862173D-BA40-453D-94F6-6FB67EC646DE}"
+	ProjectSection(ProjectDependencies) = postProject
+		{3B57B2D3-A7EA-4B8D-9B6E-DA4490471E4D} = {3B57B2D3-A7EA-4B8D-9B6E-DA4490471E4D}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
